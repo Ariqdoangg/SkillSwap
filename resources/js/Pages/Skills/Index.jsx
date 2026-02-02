@@ -1,166 +1,236 @@
-import { Head, Link } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { Head, useForm, router } from '@inertiajs/react';
 import { useState } from 'react';
+import {
+    GraduationCap, BookOpen, Plus, X, Sparkles, Trash2
+} from 'lucide-react';
 
-export default function SkillsIndex({ auth, skills, categories }) {
-    const [search, setSearch] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('all');
-
-    const filteredSkills = skills.filter(skill => {
-        const matchesSearch = skill.name.toLowerCase().includes(search.toLowerCase());
-        const matchesCategory = selectedCategory === 'all' || skill.category === selectedCategory;
-        return matchesSearch && matchesCategory;
+function AddSkillModal({ show, onClose, type, availableSkills = [] }) {
+    const { data, setData, post, processing, reset } = useForm({
+        skill_id: '',
+        level: 'beginner',
+        type: type,
     });
 
-    const groupedSkills = filteredSkills.reduce((acc, skill) => {
-        if (!acc[skill.category]) {
-            acc[skill.category] = [];
-        }
-        acc[skill.category].push(skill);
-        return acc;
-    }, {});
-
-    const categoryIcons = {
-        'Technology': '💻',
-        'Music': '🎵',
-        'Languages': '🌍',
-        'Creative': '🎨',
-        'Business': '💼',
-        'Lifestyle': '🏃',
-        'Academic': '📚',
+    const submit = (e) => {
+        e.preventDefault();
+        post(route('skills.store'), {
+            onSuccess: () => {
+                reset();
+                onClose();
+            },
+        });
     };
 
-    const categoryColors = {
-        'Technology': 'from-blue-500 to-cyan-500',
-        'Music': 'from-purple-500 to-pink-500',
-        'Languages': 'from-green-500 to-emerald-500',
-        'Creative': 'from-pink-500 to-rose-500',
-        'Business': 'from-yellow-500 to-orange-500',
-        'Lifestyle': 'from-orange-500 to-red-500',
-        'Academic': 'from-indigo-500 to-purple-500',
-    };
+    if (!show) return null;
 
     return (
-        <AuthenticatedLayout
-            user={auth.user}
-            header={
-                <div>
-                    <h2 className="font-bold text-2xl text-gray-800 leading-tight">Browse Skills 🔍</h2>
-                    <p className="text-gray-500 text-sm mt-1">Discover skills you can learn or teach</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="fixed inset-0 bg-black/30 backdrop-blur-sm" onClick={onClose} />
+            <div className="relative bg-white rounded-2xl shadow-elevated w-full max-w-md p-6 animate-scale-in">
+                <div className="flex items-center justify-between mb-5">
+                    <h3 className="text-lg font-semibold text-neutral-900">
+                        {type === 'teach' ? 'Add Skill to Teach' : 'Add Skill to Learn'}
+                    </h3>
+                    <button onClick={onClose} className="p-1.5 hover:bg-neutral-100 rounded-lg transition-colors">
+                        <X size={18} className="text-neutral-400" />
+                    </button>
                 </div>
-            }
-        >
-            <Head title="Browse Skills" />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    {/* Search & Filter */}
-                    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
-                        <div className="flex flex-col md:flex-row gap-4">
-                            {/* Search Input */}
-                            <div className="flex-1 relative">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                    <span className="text-gray-400">🔍</span>
-                                </div>
-                                <input
-                                    type="text"
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    placeholder="Search skills..."
-                                    className="w-full pl-12 pr-4 py-3 border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                                />
-                            </div>
+                <form onSubmit={submit} className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-neutral-700 mb-1.5">Skill</label>
+                        <select
+                            value={data.skill_id}
+                            onChange={(e) => setData('skill_id', e.target.value)}
+                            className="w-full rounded-xl border-neutral-200 focus:border-brand-500 focus:ring-brand-500/20 text-sm py-2.5"
+                        >
+                            <option value="">Select a skill...</option>
+                            {availableSkills.map((skill) => (
+                                <option key={skill.id} value={skill.id}>{skill.name}</option>
+                            ))}
+                        </select>
+                    </div>
 
-                            {/* Category Filter */}
-                            <div className="flex flex-wrap gap-2">
+                    <div>
+                        <label className="block text-sm font-medium text-neutral-700 mb-1.5">Level</label>
+                        <div className="grid grid-cols-3 gap-2">
+                            {['beginner', 'intermediate', 'advanced'].map((level) => (
                                 <button
-                                    onClick={() => setSelectedCategory('all')}
-                                    className={`px-4 py-2 rounded-xl font-medium transition ${
-                                        selectedCategory === 'all'
-                                            ? 'bg-indigo-500 text-white'
-                                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                                    }`}
+                                    key={level}
+                                    type="button"
+                                    onClick={() => setData('level', level)}
+                                    className={`
+                                        py-2.5 rounded-xl text-sm font-medium capitalize transition-all duration-200
+                                        ${data.level === level
+                                            ? 'bg-brand-600 text-white shadow-glow-brand'
+                                            : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                                        }
+                                    `}
                                 >
-                                    All
+                                    {level}
                                 </button>
-                                {categories.map((cat) => (
-                                    <button
-                                        key={cat}
-                                        onClick={() => setSelectedCategory(cat)}
-                                        className={`px-4 py-2 rounded-xl font-medium transition ${
-                                            selectedCategory === cat
-                                                ? 'bg-indigo-500 text-white'
-                                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                                        }`}
-                                    >
-                                        {categoryIcons[cat]} {cat}
-                                    </button>
-                                ))}
-                            </div>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Results Count */}
-                    <p className="text-gray-500 text-sm mb-4 px-2">
-                        Showing {filteredSkills.length} skills
-                        {search && ` for "${search}"`}
-                        {selectedCategory !== 'all' && ` in ${selectedCategory}`}
-                    </p>
+                    <button
+                        type="submit"
+                        disabled={processing || !data.skill_id}
+                        className="w-full py-3 bg-gradient-to-r from-brand-600 to-violet-600 text-white rounded-xl font-semibold text-sm shadow-glow-brand hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50"
+                    >
+                        {processing ? 'Adding...' : 'Add Skill'}
+                    </button>
+                </form>
+            </div>
+        </div>
+    );
+}
 
-                    {/* Skills Grid */}
-                    {Object.keys(groupedSkills).length === 0 ? (
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
-                            <div className="text-5xl mb-4">🔍</div>
-                            <h3 className="text-xl font-bold text-gray-800 mb-2">No skills found</h3>
-                            <p className="text-gray-500">Try adjusting your search or filter</p>
-                        </div>
-                    ) : (
-                        <div className="space-y-8">
-                            {Object.entries(groupedSkills).map(([category, categorySkills]) => (
-                                <div key={category}>
-                                    <div className="flex items-center mb-4">
-                                        <div className={`w-10 h-10 bg-gradient-to-r ${categoryColors[category]} rounded-xl flex items-center justify-center mr-3`}>
-                                            <span className="text-white text-xl">{categoryIcons[category]}</span>
-                                        </div>
-                                        <h3 className="text-xl font-bold text-gray-800">{category}</h3>
-                                        <span className="ml-2 bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">
-                                            {categorySkills.length} skills
-                                        </span>
+function SkillCard({ skill, onRemove }) {
+    return (
+        <div className="group flex items-center justify-between bg-white/80 rounded-xl px-4 py-3 border border-neutral-100 hover:border-neutral-200 transition-all duration-200">
+            <div className="flex items-center gap-3">
+                <span className="text-sm font-medium text-neutral-800">{skill.name}</span>
+                {skill.level && (
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-600 font-medium capitalize">
+                        {skill.level}
+                    </span>
+                )}
+            </div>
+            {onRemove && (
+                <button
+                    onClick={() => onRemove(skill.id)}
+                    className="opacity-0 group-hover:opacity-100 p-1.5 hover:bg-danger-50 rounded-lg transition-all duration-200"
+                >
+                    <Trash2 size={14} className="text-danger-500" />
+                </button>
+            )}
+        </div>
+    );
+}
+
+export default function Index({ teachSkills = [], learnSkills = [], availableSkills = [] }) {
+    const [showModal, setShowModal] = useState(false);
+    const [modalType, setModalType] = useState('teach');
+
+    const openModal = (type) => {
+        setModalType(type);
+        setShowModal(true);
+    };
+
+    const removeSkill = (id) => {
+        router.delete(route('skills.destroy', id));
+    };
+
+    return (
+        <AuthenticatedLayout>
+            <Head title="My Skills" />
+
+            <div className="space-y-8 animate-fade-in">
+                {/* Header */}
+                <div>
+                    <div className="flex items-center gap-2">
+                        <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">My Skills</h1>
+                        <Sparkles size={24} className="text-brand-500" />
+                    </div>
+                    <p className="text-neutral-500 mt-1">Manage your teaching and learning skills</p>
+                </div>
+
+                {/* Skills Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* Teach */}
+                    <div className="rounded-2xl border border-neutral-200/60 shadow-card overflow-hidden">
+                        <div className="bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-2 bg-white/20 rounded-xl backdrop-blur-sm">
+                                        <GraduationCap size={20} className="text-white" />
                                     </div>
-
-                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                                        {categorySkills.map((skill) => (
-                                            <div
-                                                key={skill.id}
-                                                className="bg-white rounded-xl border border-gray-100 p-4 hover:shadow-lg hover:border-indigo-200 transition group cursor-pointer"
-                                            >
-                                                <div className="flex items-center mb-3">
-                                                    <span className="text-3xl mr-3">{skill.icon}</span>
-                                                    <div>
-                                                        <h4 className="font-semibold text-gray-800 group-hover:text-indigo-600 transition">
-                                                            {skill.name}
-                                                        </h4>
-                                                    </div>
-                                                </div>
-                                                <div className="flex items-center justify-between text-xs text-gray-500">
-                                                    <span>{skill.teachers_count || 0} teachers</span>
-                                                    <span>{skill.learners_count || 0} learners</span>
-                                                </div>
-                                                <Link
-                                                    href={route('my-skills.index')}
-                                                    className="mt-3 block w-full text-center bg-indigo-50 text-indigo-600 py-2 rounded-lg text-sm font-medium hover:bg-indigo-100 transition"
-                                                >
-                                                    + Add to My Skills
-                                                </Link>
-                                            </div>
-                                        ))}
+                                    <div>
+                                        <h2 className="text-lg font-bold text-white">Skills I Can Teach</h2>
+                                        <p className="text-sm text-white/70">{teachSkills.length} skills</p>
                                     </div>
                                 </div>
-                            ))}
+                                <button
+                                    onClick={() => openModal('teach')}
+                                    className="flex items-center gap-1.5 px-4 py-2 bg-white rounded-xl text-sm font-semibold text-emerald-700 hover:bg-emerald-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                                >
+                                    <Plus size={16} />
+                                    Add Skill
+                                </button>
+                            </div>
                         </div>
-                    )}
+                        <div className="p-5 bg-gradient-to-b from-emerald-50/30 to-white space-y-2">
+                            {teachSkills.length > 0 ? (
+                                teachSkills.map((skill) => (
+                                    <SkillCard key={skill.id} skill={skill} onRemove={removeSkill} />
+                                ))
+                            ) : (
+                                <div className="text-center py-8">
+                                    <GraduationCap size={32} className="mx-auto text-neutral-300 mb-2" />
+                                    <p className="text-sm text-neutral-400">No teaching skills yet</p>
+                                    <button
+                                        onClick={() => openModal('teach')}
+                                        className="mt-3 text-sm text-brand-600 font-medium hover:underline"
+                                    >
+                                        Add your first skill
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Learn */}
+                    <div className="rounded-2xl border border-neutral-200/60 shadow-card overflow-hidden">
+                        <div className="bg-gradient-to-r from-violet-500 to-purple-600 px-6 py-4">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-2 bg-white/20 rounded-xl backdrop-blur-sm">
+                                        <BookOpen size={20} className="text-white" />
+                                    </div>
+                                    <div>
+                                        <h2 className="text-lg font-bold text-white">Skills I Want to Learn</h2>
+                                        <p className="text-sm text-white/70">{learnSkills.length} skills</p>
+                                    </div>
+                                </div>
+                                <button
+                                    onClick={() => openModal('learn')}
+                                    className="flex items-center gap-1.5 px-4 py-2 bg-white rounded-xl text-sm font-semibold text-violet-700 hover:bg-violet-50 transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                                >
+                                    <Plus size={16} />
+                                    Add Skill
+                                </button>
+                            </div>
+                        </div>
+                        <div className="p-5 bg-gradient-to-b from-violet-50/30 to-white space-y-2">
+                            {learnSkills.length > 0 ? (
+                                learnSkills.map((skill) => (
+                                    <SkillCard key={skill.id} skill={skill} onRemove={removeSkill} />
+                                ))
+                            ) : (
+                                <div className="text-center py-8">
+                                    <BookOpen size={32} className="mx-auto text-neutral-300 mb-2" />
+                                    <p className="text-sm text-neutral-400">No learning skills yet</p>
+                                    <button
+                                        onClick={() => openModal('learn')}
+                                        className="mt-3 text-sm text-brand-600 font-medium hover:underline"
+                                    >
+                                        Add your first skill
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <AddSkillModal
+                show={showModal}
+                onClose={() => setShowModal(false)}
+                type={modalType}
+                availableSkills={availableSkills}
+            />
         </AuthenticatedLayout>
     );
 }

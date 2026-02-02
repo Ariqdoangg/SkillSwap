@@ -1,385 +1,219 @@
-# 🔄 SkillSwap - Skill Exchange Platform
-
 <div align="center">
 
-![SkillSwap](https://img.shields.io/badge/SkillSwap-Exchange%20Skills%2C%20Not%20Money-6366f1?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTEyIDJMNCA3djEwbDggNSA4LTVWN2wtOC01eiIvPjwvc3ZnPg==)
+# 🔄 SkillSwap
 
-**A modern peer-to-peer skill exchange platform where users trade knowledge instead of money.**
+**Full-Stack Skill Exchange Platform**
 
-Learn guitar from someone who wants to learn coding. Teach photography to someone who can teach you a new language.
+<p>
+  <img src="https://img.shields.io/badge/Laravel_12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Inertia.js-9553E9?style=for-the-badge&logo=inertia&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+</p>
 
-[Features](#-features) • [Tech Stack](#-tech-stack) • [Installation](#-installation) • [Screenshots](#-screenshots) • [API](#-api-endpoints)
+A community-driven platform where users exchange skills — teach what you know, learn what you want.  
+Smart matching algorithm connects complementary skill sets automatically.
+
+[Getting Started](#-getting-started) · [Features](#-key-features) · [Tech Stack](#%EF%B8%8F-tech-stack) · [Screenshots](#-screenshots)
 
 </div>
 
 ---
 
-## 🎯 About
+## 📸 Screenshots
 
-SkillSwap connects people who want to teach and learn from each other. Instead of paying for courses or tutors, users exchange skills directly — creating a community-driven learning ecosystem with zero cost.
+<div align="center">
+<table>
+  <tr>
+    <td align="center" colspan="2"><h3>📊 Dashboard</h3></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="screenshots/dashboard.png" width="700" /></td>
+  </tr>
+</table>
 
-### The Problem
-- Online courses are expensive
-- Finding tutors is difficult
-- Learning feels isolated
+<table>
+  <tr>
+    <td align="center"><b>🎯 My Skills</b></td>
+    <td align="center"><b>🤝 Matches</b></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/my_skills.png" width="400" /></td>
+    <td><img src="screenshots/matches.png" width="400" /></td>
+  </tr>
+</table>
 
-### The Solution
-SkillSwap matches users based on complementary skills. If you can teach JavaScript and want to learn Flutter, you'll be matched with someone who teaches Flutter and wants to learn JavaScript. Fair exchange, zero cost.
-
----
-
-## ✨ Features
-
-### 🏠 Beautiful Landing Page
-- Modern marketing page with gradient hero section
-- Stats, testimonials, and call-to-action sections
-- Responsive design for all devices
-
-### 🎯 Smart Skill Matching
-- Intelligent algorithm matches users based on complementary skills
-- Browse potential partners with skill compatibility scores
-- Send and manage swap requests
-
-### 💬 Real-time Chat
-- Instant messaging powered by **Laravel Reverb** (WebSockets)
-- Live indicator showing connection status
-- Date headers and message timestamps
-- Optimistic UI updates for seamless experience
-
-### 📅 Session Scheduling
-- Schedule learning sessions directly from chat
-- Set date, time, duration, and meeting notes
-- Track upcoming, completed, and cancelled sessions
-
-### ⭐ Reviews & Ratings
-- Rate partners after completed sessions
-- 5-star rating system with written reviews
-- Average rating displayed on user profiles
-
-### 👤 User Profiles
-- Personalized profile pages with skills showcase
-- Teaching and learning skills with proficiency levels
-- Session history and review statistics
-
-### 💎 Credit System
-- Fair credit-based economy for skill exchanges
-- Earn credits by teaching, spend credits to learn
-- Credits tracked on dashboard
-
-### 🔔 Notifications
-- Real-time notification bell in navigation
-- Alerts for new match requests and messages
-- Auto-refresh every 30 seconds
+<table>
+  <tr>
+    <td align="center"><h3>⭐ Reviews</h3></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/reviews.png" width="700" /></td>
+  </tr>
+</table>
+</div>
 
 ---
 
-## 🛠 Tech Stack
+## 🛠️ Tech Stack
 
-### Backend
-| Technology | Purpose |
-|-----------|---------|
-| **Laravel 12** | PHP Framework |
-| **MySQL** | Database |
-| **Laravel Reverb** | WebSocket Server (Real-time) |
-| **Laravel Sanctum** | API Authentication |
-| **Inertia.js** | Server-side Routing |
-
-### Frontend
-| Technology | Purpose |
-|-----------|---------|
-| **React.js** | UI Components |
-| **Tailwind CSS** | Styling & Design |
-| **Laravel Echo** | WebSocket Client |
-| **Vite** | Build Tool |
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Frontend** | React 18 + Inertia.js | SPA-like experience without separate API |
+| **Backend** | Laravel 12 | Server-side logic, routing, authentication |
+| **Styling** | Tailwind CSS + Lucide Icons | Utility-first design with premium icon set |
+| **Database** | MySQL | Users, skills, matches, sessions, reviews |
+| **Auth** | Laravel Breeze + Sanctum | Authentication scaffolding with token support |
+| **Real-time** | Laravel Echo + Pusher | WebSocket-based live chat & notifications |
 
 ### Architecture
+
 ```
-├── Laravel 12 (Backend API + Server-side routing)
-├── Inertia.js (Bridge between Laravel & React)
-├── React.js (Frontend SPA-like experience)
-├── Laravel Reverb (WebSocket for real-time features)
-└── MySQL (Relational database)
+┌─────────────────────────────────────────────────┐
+│              Laravel 12 (Monolith)               │
+│                                                   │
+│  ┌───────────┐   ┌────────────┐   ┌───────────┐ │
+│  │   React    │◀─▶│ Inertia.js │◀─▶│   MySQL   │ │
+│  │   Pages    │   │  Adapter   │   │           │ │
+│  └───────────┘   └────────────┘   └───────────┘ │
+│                                                   │
+│  Tailwind CSS · Lucide Icons · Laravel Echo       │
+└─────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📦 Installation
+## ✨ Key Features
+
+### 📊 Dashboard
+- **Stats Overview** — Credits, Teaching, Learning & Pending counts at a glance
+- **Quick Actions** — One-click access to Manage Skills, Find Partners & View Matches
+- **Skills Overview** — See what you teach & what you want to learn
+- **Rating System** — Track your reputation based on session reviews
+
+### 🎯 Skill Management
+- **Teach & Learn** — Add skills you can teach and skills you want to learn
+- **Skill Levels** — Tag proficiency level (Beginner / Intermediate / Advanced)
+- **Skill Categories** — Browse from seeded skill database with 50+ skills
+- **CRUD Operations** — Add, edit, and remove skills with instant UI feedback
+
+### 🤝 Smart Matching
+- **Auto-Match Algorithm** — Finds users with complementary skill sets
+- **Request System** — Send/receive skill exchange requests
+- **Status Tracking** — Pending, Accepted, Rejected states with live badges
+- **Chat Integration** — Direct messaging with matched partners via WebSocket
+
+### 📅 Session Scheduling
+- **Book Sessions** — Schedule learning sessions with matched partners
+- **Session Tracking** — Monitor upcoming, completed, and cancelled sessions
+- **Calendar View** — Visual overview of all skill exchange sessions
+
+### ⭐ Reviews & Ratings
+- **Two-Way Reviews** — Both parties rate each other after sessions
+- **Review Stats** — Average rating, reviews received/given, 5-star count
+- **Reputation System** — Build credibility through consistent quality exchanges
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- PHP 8.2+
-- Composer
-- Node.js 18+
-- MySQL
 
-### Setup
+- PHP 8.2+ & Composer
+- Node.js 18+ & NPM
+- MySQL Server
 
-1. **Clone the repository**
+### 1. Clone the repo
+
 ```bash
-git clone https://github.com/Ariqdoangg/skillswap.git
-cd skillswap
+git clone https://github.com/Ariqdoangg/SkillSwap.git
+cd SkillSwap
 ```
 
-2. **Install PHP dependencies**
+### 2. Install dependencies
+
 ```bash
 composer install
-```
-
-3. **Install Node dependencies**
-```bash
 npm install
 ```
 
-4. **Environment setup**
+### 3. Environment setup
+
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-5. **Configure database** in `.env`
+Configure `.env` with your MySQL credentials:
+
 ```env
 DB_DATABASE=skillswap
 DB_USERNAME=root
-DB_PASSWORD=your_password
+DB_PASSWORD=
 ```
 
-6. **Run migrations and seed**
+### 4. Database setup
+
 ```bash
 php artisan migrate --seed
 ```
 
-7. **Create storage link**
-```bash
-php artisan storage:link
-```
+### 5. Run the app
 
-8. **Start the application** (3 terminals required)
+Open **2 terminals**:
 
-Terminal 1 - Laravel Server:
+**Terminal 1 — Backend:**
 ```bash
 php artisan serve
 ```
 
-Terminal 2 - Vite Dev Server:
+**Terminal 2 — Frontend:**
 ```bash
 npm run dev
 ```
 
-Terminal 3 - WebSocket Server:
-```bash
-php artisan reverb:start
-```
-
-9. **Visit** `http://127.0.0.1:8000`
-
-### Test Accounts
-| User | Email | Password |
-|------|-------|----------|
-| Test User | test@example.com | password |
-| Ali Ahmad | ali@example.com | password |
+Open `http://localhost:8000` — Login: `test@example.com` / `password`
 
 ---
 
-## 📸 Screenshots
-
-### Landing Page
-> Modern marketing page with gradient design
-<!-- Add your screenshot here -->
-<!-- ![Landing Page](screenshots/landing.png) -->
-
-### Dashboard
-> Personalized dashboard with stats and quick actions
-<!-- ![Dashboard](screenshots/dashboard.png) -->
-
-### Real-time Chat
-> Instant messaging with WebSocket technology
-<!-- ![Chat](screenshots/chat.png) -->
-
-### Skill Matching
-> Smart matching algorithm finds compatible partners
-<!-- ![Matching](screenshots/matching.png) -->
-
-### Session Management
-> Schedule and track learning sessions
-<!-- ![Sessions](screenshots/sessions.png) -->
-
-### Reviews & Ratings
-> Rate and review your learning experience
-<!-- ![Reviews](screenshots/reviews.png) -->
-
-*Replace comments above with actual screenshot images*
-
----
-
-## 🔌 API Endpoints
-
-### Authentication
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/register` | Register new user |
-| POST | `/api/login` | Login user |
-| POST | `/api/logout` | Logout user |
-
-### Skills
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/skills` | List all skills |
-| POST | `/api/skills` | Create skill |
-| GET | `/api/skills/{id}` | Get skill details |
-
-### User Skills
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/user-skills` | Get user's skills |
-| POST | `/api/user-skills` | Add skill to profile |
-| DELETE | `/api/user-skills/{id}` | Remove skill |
-
-### Matches
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/matches` | List user's matches |
-| GET | `/api/matches/find` | Find compatible matches |
-| POST | `/api/matches` | Send match request |
-| POST | `/api/matches/{id}/accept` | Accept request |
-| POST | `/api/matches/{id}/reject` | Reject request |
-
-### Sessions
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/sessions` | List sessions |
-| POST | `/api/sessions` | Schedule session |
-| POST | `/api/sessions/{id}/complete` | Mark complete |
-| POST | `/api/sessions/{id}/cancel` | Cancel session |
-
-### Messages
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/matches/{id}/messages` | Get chat messages |
-| POST | `/api/messages` | Send message |
-
-### Reviews
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/reviews` | List reviews |
-| POST | `/api/reviews` | Submit review |
-
----
-
-## 🗄 Database Schema
+## 📁 Project Structure
 
 ```
-users
-├── id, name, email, password
-├── bio, location, credits, rating
-└── profile_photo, timestamps
-
-skills
-├── id, name, icon, category
-└── description, timestamps
-
-user_skills
-├── id, user_id, skill_id
-├── type (teaching/learning)
-└── level, description, timestamps
-
-matches
-├── id, requester_id, receiver_id
-├── skill_offered, skill_wanted
-└── status, message, timestamps
-
-skill_sessions
-├── id, match_id, scheduled_at
-├── duration, status, notes
-└── credits_exchanged, timestamps
-
-messages
-├── id, match_id, sender_id
-├── content, read_at
-└── timestamps
-
-reviews
-├── id, session_id, reviewer_id
-├── reviewee_id, rating, comment
-└── timestamps
-```
-
----
-
-## 🏗 Project Structure
-
-```
-skillswap/
+SkillSwap/
 ├── app/
-│   ├── Events/
-│   │   └── MessageSent.php          # WebSocket event
-│   ├── Http/Controllers/
-│   │   ├── MatchController.php      # Skill matching logic
-│   │   ├── MessageController.php    # Chat messaging
-│   │   ├── SessionController.php    # Session management
-│   │   ├── ReviewController.php     # Review system
-│   │   ├── SkillController.php      # Browse skills
-│   │   ├── UserSkillController.php  # User skill management
-│   │   └── ProfileViewController.php
-│   └── Models/
-│       ├── User.php
-│       ├── Skill.php
-│       ├── UserSkill.php
-│       ├── SkillMatch.php
-│       ├── SkillSession.php
-│       ├── Message.php
-│       └── Review.php
-├── resources/js/
-│   ├── Pages/
-│   │   ├── Welcome.jsx              # Landing page
-│   │   ├── Dashboard.jsx            # User dashboard
-│   │   ├── MySkills/Index.jsx       # Skill management
-│   │   ├── Matches/Index.jsx        # Match requests
-│   │   ├── Messages/Index.jsx       # Real-time chat
-│   │   ├── Sessions/Index.jsx       # Session tracking
-│   │   ├── Reviews/Index.jsx        # Review system
-│   │   └── Profile/Show.jsx         # User profiles
-│   ├── Components/
-│   │   └── NotificationBell.jsx     # Notification system
-│   └── Layouts/
-│       └── AuthenticatedLayout.jsx  # App layout
-└── routes/
-    ├── web.php                      # Web routes
-    ├── api.php                      # API routes
-    └── channels.php                 # WebSocket channels
+│   ├── Http/Controllers/       # Dashboard, Skill, Match, Session, Review
+│   └── Models/                 # User, Skill, UserSkill, SkillMatch, Review
+├── database/
+│   ├── migrations/             # Schema definitions
+│   └── seeders/                # SkillSeeder (50+ skills)
+├── resources/
+│   └── js/
+│       ├── Pages/              # Inertia React pages
+│       │   ├── Dashboard.jsx
+│       │   ├── Skills/
+│       │   ├── Matches/
+│       │   ├── Sessions/
+│       │   └── Reviews/
+│       ├── Components/         # Reusable UI components
+│       └── Layouts/            # App layout with glassmorphism navbar
+├── routes/
+│   └── web.php                 # All routes (Inertia)
+├── tailwind.config.js          # Design system (Inter, custom colors)
+└── vite.config.js
 ```
-
----
-
-## 🚀 Key Technical Highlights
-
-- **Real-time Communication**: Laravel Reverb WebSocket server for instant messaging without page refresh
-- **Smart Matching Algorithm**: Automatically finds users with complementary teaching/learning skills
-- **SPA-like Experience**: Inertia.js provides seamless page transitions without full reloads
-- **Modern UI/UX**: Gradient cards, smooth transitions, and responsive design with Tailwind CSS
-- **RESTful API**: 39+ endpoints with proper authentication and validation
-- **Credit Economy**: Built-in credit system to ensure fair skill exchanges
-- **Optimistic Updates**: Messages appear instantly in UI before server confirmation
-
----
-
-## 📄 License
-
-This project is open-sourced for educational purposes.
 
 ---
 
 ## 👨‍💻 Author
 
-**Mohammad Ariq Haikal**
-- GitHub: [@Ariqdoangg](https://github.com/Ariqdoangg)
-- LinkedIn: [ariqhaikal](https://www.linkedin.com/in/ariqhaikal)
-- Email: 4riq.haika1@gmail.com
+**Ariq Haikal** — Final-year Software Engineering Student @ UPSI
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/ariqhaikal)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Ariqdoangg)
 
 ---
 
 <div align="center">
-
-Built with ❤️ using Laravel, React & Tailwind CSS
-
-⭐ Star this repo if you find it useful!
-
+  <sub>Built with ❤️ to connect learners & teachers</sub>
 </div>

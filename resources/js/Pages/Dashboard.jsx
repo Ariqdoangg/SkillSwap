@@ -1,233 +1,225 @@
-import { Head, Link } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { Head, Link } from '@inertiajs/react';
+import {
+    Gem, GraduationCap, BookOpen, Clock,
+    Sparkles, Search, Handshake, Star,
+    ArrowRight, TrendingUp
+} from 'lucide-react';
 
-export default function Dashboard({ auth, stats, teachingSkills, learningSkills, pendingMatches }) {
+const statCards = [
+    {
+        label: 'Credits',
+        sub: 'Available for learning',
+        icon: Gem,
+        gradient: 'from-violet-500 to-purple-600',
+        glow: 'shadow-[0_4px_14px_rgba(139,92,246,0.3)]',
+        key: 'credits',
+    },
+    {
+        label: 'Teaching',
+        sub: 'Skills you can teach',
+        icon: GraduationCap,
+        gradient: 'from-emerald-500 to-teal-500',
+        glow: 'shadow-[0_4px_14px_rgba(16,185,129,0.3)]',
+        key: 'teaching',
+    },
+    {
+        label: 'Learning',
+        sub: 'Skills you want to learn',
+        icon: BookOpen,
+        gradient: 'from-blue-500 to-cyan-500',
+        glow: 'shadow-[0_4px_14px_rgba(59,130,246,0.3)]',
+        key: 'learning',
+    },
+    {
+        label: 'Pending',
+        sub: 'Requests awaiting',
+        icon: Clock,
+        gradient: 'from-orange-500 to-rose-500',
+        glow: 'shadow-[0_4px_14px_rgba(249,115,22,0.3)]',
+        key: 'pending',
+    },
+];
+
+const quickActions = [
+    {
+        title: 'Manage Skills',
+        sub: 'Add or update your skills',
+        icon: Sparkles,
+        route: 'skills.index',
+        color: 'bg-brand-50 text-brand-600',
+        iconBg: 'bg-brand-100',
+    },
+    {
+        title: 'Find Partners',
+        sub: 'Discover skill matches',
+        icon: Search,
+        route: 'matches.index',
+        color: 'bg-accent-50 text-accent-600',
+        iconBg: 'bg-accent-100',
+    },
+    {
+        title: 'View Matches',
+        sub: 'Check your connections',
+        icon: Handshake,
+        route: 'matches.index',
+        color: 'bg-violet-50 text-violet-600',
+        iconBg: 'bg-violet-100',
+    },
+];
+
+export default function Dashboard({ stats, teachSkills = [], learnSkills = [], rating = 0 }) {
     return (
-        <AuthenticatedLayout
-            user={auth.user}
-            header={
-                <div className="flex items-center justify-between">
-                    <div>
-                        <h2 className="font-bold text-2xl text-gray-800 leading-tight">
-                            Welcome back, {auth.user.name.split(' ')[0]}! 👋
-                        </h2>
-                        <p className="text-gray-500 text-sm mt-1">Here's what's happening with your skill exchanges</p>
-                    </div>
-                </div>
-            }
-        >
+        <AuthenticatedLayout>
             <Head title="Dashboard" />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    {/* Stats Cards */}
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-indigo-100 text-sm font-medium">Credits</p>
-                                    <p className="text-4xl font-bold mt-1">{auth.user.credits || 5}</p>
+            <div className="space-y-8 animate-fade-in">
+                {/* ─── Header ─── */}
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+                        Welcome back! 👋
+                    </h1>
+                    <p className="text-neutral-500 mt-1">
+                        Here's what's happening with your skill exchanges
+                    </p>
+                </div>
+
+                {/* ─── Stat Cards ─── */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {statCards.map((card, i) => {
+                        const Icon = card.icon;
+                        return (
+                            <div
+                                key={card.key}
+                                className={`
+                                    relative overflow-hidden rounded-2xl bg-gradient-to-br ${card.gradient}
+                                    p-5 text-white ${card.glow}
+                                    transition-all duration-300 hover:-translate-y-1 hover:shadow-xl
+                                `}
+                                style={{ animationDelay: `${i * 80}ms` }}
+                            >
+                                <div className="flex items-start justify-between">
+                                    <div>
+                                        <p className="text-sm font-medium text-white/80">{card.label}</p>
+                                        <p className="text-3xl font-bold mt-1">{stats?.[card.key] ?? 0}</p>
+                                        <p className="text-xs text-white/60 mt-1">{card.sub}</p>
+                                    </div>
+                                    <div className="p-2.5 bg-white/15 rounded-xl backdrop-blur-sm">
+                                        <Icon size={22} />
+                                    </div>
                                 </div>
-                                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                                    <span className="text-2xl">💎</span>
-                                </div>
+                                {/* Decorative circle */}
+                                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-white/5 rounded-full" />
                             </div>
-                            <p className="text-indigo-200 text-xs mt-3">Available for learning</p>
+                        );
+                    })}
+                </div>
+
+                {/* ─── Quick Actions + Skills Overview ─── */}
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    {/* Quick Actions */}
+                    <div className="lg:col-span-2 bg-white rounded-2xl border border-neutral-200/60 shadow-card p-6">
+                        <div className="flex items-center gap-2 mb-5">
+                            <div className="p-1.5 bg-amber-100 rounded-lg">
+                                <TrendingUp size={16} className="text-amber-600" />
+                            </div>
+                            <h2 className="text-lg font-semibold text-neutral-900">Quick Actions</h2>
                         </div>
 
-                        <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-6 text-white shadow-lg shadow-emerald-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-emerald-100 text-sm font-medium">Teaching</p>
-                                    <p className="text-4xl font-bold mt-1">{stats?.teachingCount || 0}</p>
-                                </div>
-                                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                                    <span className="text-2xl">🎓</span>
-                                </div>
-                            </div>
-                            <p className="text-emerald-200 text-xs mt-3">Skills you can teach</p>
-                        </div>
-
-                        <div className="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl p-6 text-white shadow-lg shadow-blue-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-blue-100 text-sm font-medium">Learning</p>
-                                    <p className="text-4xl font-bold mt-1">{stats?.learningCount || 0}</p>
-                                </div>
-                                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                                    <span className="text-2xl">📚</span>
-                                </div>
-                            </div>
-                            <p className="text-blue-200 text-xs mt-3">Skills you want to learn</p>
-                        </div>
-
-                        <div className="bg-gradient-to-br from-orange-500 to-pink-600 rounded-2xl p-6 text-white shadow-lg shadow-orange-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-orange-100 text-sm font-medium">Pending</p>
-                                    <p className="text-4xl font-bold mt-1">{stats?.pendingCount || 0}</p>
-                                </div>
-                                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                                    <span className="text-2xl">⏳</span>
-                                </div>
-                            </div>
-                            <p className="text-orange-200 text-xs mt-3">Requests awaiting</p>
+                        <div className="space-y-3">
+                            {quickActions.map((action) => {
+                                const Icon = action.icon;
+                                return (
+                                    <Link
+                                        key={action.title}
+                                        href={route(action.route)}
+                                        className="flex items-center gap-4 p-3.5 rounded-xl border border-neutral-100 hover:border-brand-200 hover:bg-brand-50/30 transition-all duration-200 group"
+                                    >
+                                        <div className={`p-2.5 rounded-xl ${action.iconBg}`}>
+                                            <Icon size={18} className={action.color.split(' ')[1]} />
+                                        </div>
+                                        <div className="flex-1">
+                                            <p className="text-sm font-semibold text-neutral-800">{action.title}</p>
+                                            <p className="text-xs text-neutral-400">{action.sub}</p>
+                                        </div>
+                                        <ArrowRight size={16} className="text-neutral-300 group-hover:text-brand-500 group-hover:translate-x-0.5 transition-all" />
+                                    </Link>
+                                );
+                            })}
                         </div>
                     </div>
 
-                    <div className="grid lg:grid-cols-3 gap-6">
-                        {/* Quick Actions */}
-                        <div className="lg:col-span-1">
-                            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                                <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                                    <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center mr-3">⚡</span>
-                                    Quick Actions
-                                </h3>
-                                <div className="space-y-3">
-                                    <Link
-                                        href={route('my-skills.index')}
-                                        className="flex items-center p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl hover:from-indigo-100 hover:to-purple-100 transition group"
-                                    >
-                                        <div className="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition">
-                                            <span className="text-white">📝</span>
-                                        </div>
-                                        <div>
-                                            <p className="font-semibold text-gray-800">Manage Skills</p>
-                                            <p className="text-xs text-gray-500">Add or update your skills</p>
-                                        </div>
-                                    </Link>
+                    {/* Skills Overview */}
+                    <div className="lg:col-span-3 bg-white rounded-2xl border border-neutral-200/60 shadow-card p-6">
+                        <div className="flex items-center gap-2 mb-5">
+                            <div className="p-1.5 bg-brand-100 rounded-lg">
+                                <Sparkles size={16} className="text-brand-600" />
+                            </div>
+                            <h2 className="text-lg font-semibold text-neutral-900">My Skills Overview</h2>
+                        </div>
 
-                                    <Link
-                                        href={route('matches.find')}
-                                        className="flex items-center p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl hover:from-emerald-100 hover:to-teal-100 transition group"
-                                    >
-                                        <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition">
-                                            <span className="text-white">🔍</span>
-                                        </div>
-                                        <div>
-                                            <p className="font-semibold text-gray-800">Find Partners</p>
-                                            <p className="text-xs text-gray-500">Discover skill matches</p>
-                                        </div>
-                                    </Link>
-
-                                    <Link
-                                        href={route('matches.index')}
-                                        className="flex items-center p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl hover:from-blue-100 hover:to-cyan-100 transition group"
-                                    >
-                                        <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition">
-                                            <span className="text-white">🤝</span>
-                                        </div>
-                                        <div>
-                                            <p className="font-semibold text-gray-800">View Matches</p>
-                                            <p className="text-xs text-gray-500">Check your connections</p>
-                                        </div>
-                                    </Link>
-
-                                    <Link
-                                        href={route('sessions.index')}
-                                        className="flex items-center p-4 bg-gradient-to-r from-orange-50 to-pink-50 rounded-xl hover:from-orange-100 hover:to-pink-100 transition group"
-                                    >
-                                        <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition">
-                                            <span className="text-white">📅</span>
-                                        </div>
-                                        <div>
-                                            <p className="font-semibold text-gray-800">My Sessions</p>
-                                            <p className="text-xs text-gray-500">Scheduled learning times</p>
-                                        </div>
-                                    </Link>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {/* I Can Teach */}
+                            <div className="rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-4">
+                                <div className="flex items-center gap-2 mb-3">
+                                    <GraduationCap size={16} className="text-emerald-600" />
+                                    <h3 className="text-sm font-semibold text-emerald-800">I Can Teach</h3>
                                 </div>
+                                {teachSkills.length > 0 ? (
+                                    <div className="space-y-2">
+                                        {teachSkills.map((skill, i) => (
+                                            <div key={i} className="flex items-center justify-between bg-white/70 rounded-lg px-3 py-2">
+                                                <span className="text-sm text-neutral-700">{skill.name}</span>
+                                                {skill.level && (
+                                                    <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">
+                                                        {skill.level}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p className="text-xs text-emerald-500">No skills added yet</p>
+                                )}
+                            </div>
+
+                            {/* I Want to Learn */}
+                            <div className="rounded-xl bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-100 p-4">
+                                <div className="flex items-center gap-2 mb-3">
+                                    <BookOpen size={16} className="text-violet-600" />
+                                    <h3 className="text-sm font-semibold text-violet-800">I Want to Learn</h3>
+                                </div>
+                                {learnSkills.length > 0 ? (
+                                    <div className="space-y-2">
+                                        {learnSkills.map((skill, i) => (
+                                            <div key={i} className="flex items-center bg-white/70 rounded-lg px-3 py-2">
+                                                <span className="text-sm text-neutral-700">{skill.name}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p className="text-xs text-violet-500">No skills added yet</p>
+                                )}
                             </div>
                         </div>
 
-                        {/* My Skills Overview */}
-                        <div className="lg:col-span-2">
-                            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 h-full">
-                                <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                                    <span className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3">🎯</span>
-                                    My Skills Overview
-                                </h3>
-
-                                <div className="grid md:grid-cols-2 gap-6">
-                                    {/* Teaching Skills */}
-                                    <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-5 border border-emerald-100">
-                                        <div className="flex items-center mb-4">
-                                            <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center mr-3">
-                                                <span className="text-white text-sm">🎓</span>
-                                            </div>
-                                            <h4 className="font-semibold text-emerald-800">I Can Teach</h4>
-                                        </div>
-                                        {teachingSkills && teachingSkills.length > 0 ? (
-                                            <div className="space-y-2">
-                                                {teachingSkills.map((us) => (
-                                                    <div key={us.id} className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
-                                                        <span className="mr-2">{us.skill?.icon}</span>
-                                                        <span className="font-medium text-gray-700">{us.skill?.name}</span>
-                                                        <span className="ml-auto text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">
-                                                            {us.level}
-                                                        </span>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        ) : (
-                                            <div className="text-center py-4">
-                                                <p className="text-emerald-600 text-sm">No teaching skills yet</p>
-                                                <Link href={route('my-skills.index')} className="text-emerald-700 text-xs underline">
-                                                    Add your first skill
-                                                </Link>
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    {/* Learning Skills */}
-                                    <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-5 border border-blue-100">
-                                        <div className="flex items-center mb-4">
-                                            <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
-                                                <span className="text-white text-sm">📚</span>
-                                            </div>
-                                            <h4 className="font-semibold text-blue-800">I Want to Learn</h4>
-                                        </div>
-                                        {learningSkills && learningSkills.length > 0 ? (
-                                            <div className="space-y-2">
-                                                {learningSkills.map((us) => (
-                                                    <div key={us.id} className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
-                                                        <span className="mr-2">{us.skill?.icon}</span>
-                                                        <span className="font-medium text-gray-700">{us.skill?.name}</span>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        ) : (
-                                            <div className="text-center py-4">
-                                                <p className="text-blue-600 text-sm">No learning goals yet</p>
-                                                <Link href={route('my-skills.index')} className="text-blue-700 text-xs underline">
-                                                    Add what you want to learn
-                                                </Link>
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-
-                                {/* Rating Display */}
-                                <div className="mt-6 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-4 border border-yellow-100">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center">
-                                            <div className="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center mr-3">
-                                                <span className="text-white">⭐</span>
-                                            </div>
-                                            <div>
-                                                <p className="font-semibold text-gray-800">Your Rating</p>
-                                                <p className="text-xs text-gray-500">Based on session reviews</p>
-                                            </div>
-                                        </div>
-                                        <div className="text-right">
-                                            <p className="text-2xl font-bold text-yellow-600">
-                                                {auth.user.rating ? Number(auth.user.rating).toFixed(1) : '0.0'}
-                                            </p>
-                                            <p className="text-yellow-500 text-sm">
-                                                {'★'.repeat(Math.round(auth.user.rating || 0))}
-                                                {'☆'.repeat(5 - Math.round(auth.user.rating || 0))}
-                                            </p>
-                                        </div>
-                                    </div>
+                        {/* Rating */}
+                        <div className="mt-4 flex items-center justify-between bg-amber-50/60 border border-amber-100 rounded-xl px-4 py-3">
+                            <div className="flex items-center gap-2">
+                                <Star size={16} className="text-amber-500 fill-amber-500" />
+                                <span className="text-sm font-medium text-neutral-700">Your Rating</span>
+                                <span className="text-xs text-neutral-400">Based on session reviews</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                                <span className="text-xl font-bold text-amber-600">{rating?.toFixed(1) ?? '0.0'}</span>
+                                <div className="flex gap-0.5">
+                                    {[1, 2, 3, 4, 5].map((s) => (
+                                        <Star
+                                            key={s}
+                                            size={12}
+                                            className={s <= Math.round(rating ?? 0) ? 'text-amber-400 fill-amber-400' : 'text-neutral-300'}
+                                        />
+                                    ))}
                                 </div>
                             </div>
                         </div>

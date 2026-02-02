@@ -21,4 +21,9 @@ class Skill extends Model
             ->withPivot('type', 'level', 'description')
             ->withTimestamps();
     }
+
+    public function userSkills()
+    {
+        return $this->hasMany(UserSkill::class);
+    }
 }

@@ -1,219 +1,173 @@
-<div align="center">
+🌐 SkillSwap
+Exchange Skills. Grow Together.
 
-# 🔄 SkillSwap
+🚀 A community-powered platform where people teach what they know and learn what they want — matched intelligently with a smart pairing algorithm.
 
-**Full-Stack Skill Exchange Platform**
+https://img.shields.io/badge/Laravel_12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
+https://img.shields.io/badge/React_18-61DAFB?style=for-the-badge&logo=react&logoColor=black
+https://img.shields.io/badge/Inertia.js-9553E9?style=for-the-badge&logo=inertia&logoColor=white
+https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white
+https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white
 
-<p>
-  <img src="https://img.shields.io/badge/Laravel_12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Inertia.js-9553E9?style=for-the-badge&logo=inertia&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-</p>
 
-A community-driven platform where users exchange skills — teach what you know, learn what you want.  
-Smart matching algorithm connects complementary skill sets automatically.
+✨ Why SkillSwap?
+SkillSwap transforms learning into a two-way exchange — not a transaction.
+Instead of paying for lessons, users teach something they know and learn something they want.
+Think:
 
-[Getting Started](#-getting-started) · [Features](#-key-features) · [Tech Stack](#%EF%B8%8F-tech-stack) · [Screenshots](#-screenshots)
+“I teach you Photoshop. You teach me Guitar.” 🎸✨
 
-</div>
+The platform handles everything:
+🔍 Matching · 💬 Chat · 🤝 Requests · 📅 Scheduling · ⭐ Reviews
 
----
+🎥 Screenshots (Showcase Ready)
 
-## 📸 Screenshots
+All images below auto-scale beautifully in GitHub.
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center" colspan="2"><h3>📊 Dashboard</h3></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="screenshots/dashboard.jpeg" width="700" /></td>
-  </tr>
-</table>
 
-<table>
-  <tr>
-    <td align="center"><b>🎯 My Skills</b></td>
-    <td align="center"><b>🤝 Matches</b></td>
-  </tr>
-  <tr>
-    <td><img src="screenshots/my_skills.jpeg" width="400" /></td>
-    <td><img src="screenshots/matches.jpeg" width="400" /></td>
-  </tr>
-</table>
+📊 Dashboard
+screenshots/dashboard.jpeg
 
-<table>
-  <tr>
-    <td align="center"><h3>⭐ Reviews</h3></td>
-  </tr>
-  <tr>
-    <td><img src="screenshots/reviews.jpeg" width="700" /></td>
-  </tr>
-</table>
-</div>
+🎯 My Skills | 🤝 Matches
+screenshots/my_skills.jpegscreenshots/matches.jpeg
 
----
+⭐ Reviews
+screenshots/reviews.jpeg
 
-## 🛠️ Tech Stack
 
-| Layer | Technology | Role |
-| :--- | :--- | :--- |
-| **Frontend** | React 18 + Inertia.js | SPA-like experience without separate API |
-| **Backend** | Laravel 12 | Server-side logic, routing, authentication |
-| **Styling** | Tailwind CSS + Lucide Icons | Utility-first design with premium icon set |
-| **Database** | MySQL | Users, skills, matches, sessions, reviews |
-| **Auth** | Laravel Breeze + Sanctum | Authentication scaffolding with token support |
-| **Real-time** | Laravel Echo + Pusher | WebSocket-based live chat & notifications |
+🧠 Core Features
+🎯 Skill Management
 
-### Architecture
+Add skills to Teach or Learn
+Use predefined skill categories (50+ seeded)
+Assign proficiency levels
+Smooth CRUD with Inertia + React
 
-```
-┌─────────────────────────────────────────────────┐
-│              Laravel 12 (Monolith)               │
-│                                                   │
-│  ┌───────────┐   ┌────────────┐   ┌───────────┐ │
-│  │   React    │◀─▶│ Inertia.js │◀─▶│   MySQL   │ │
-│  │   Pages    │   │  Adapter   │   │           │ │
-│  └───────────┘   └────────────┘   └───────────┘ │
-│                                                   │
-│  Tailwind CSS · Lucide Icons · Laravel Echo       │
-└─────────────────────────────────────────────────┘
-```
 
----
+🤝 Smart Matching
 
-## ✨ Key Features
+Automatic complementary skill matching
+Real-time request updates
+Accept / Decline / Pending tracking
+Instant chat launching upon matching
 
-### 📊 Dashboard
-- **Stats Overview** — Credits, Teaching, Learning & Pending counts at a glance
-- **Quick Actions** — One-click access to Manage Skills, Find Partners & View Matches
-- **Skills Overview** — See what you teach & what you want to learn
-- **Rating System** — Track your reputation based on session reviews
 
-### 🎯 Skill Management
-- **Teach & Learn** — Add skills you can teach and skills you want to learn
-- **Skill Levels** — Tag proficiency level (Beginner / Intermediate / Advanced)
-- **Skill Categories** — Browse from seeded skill database with 50+ skills
-- **CRUD Operations** — Add, edit, and remove skills with instant UI feedback
+💬 Real-Time Messaging
 
-### 🤝 Smart Matching
-- **Auto-Match Algorithm** — Finds users with complementary skill sets
-- **Request System** — Send/receive skill exchange requests
-- **Status Tracking** — Pending, Accepted, Rejected states with live badges
-- **Chat Integration** — Direct messaging with matched partners via WebSocket
+Powered by Laravel Echo + Pusher
+Typing indicators
+Instant notifications
 
-### 📅 Session Scheduling
-- **Book Sessions** — Schedule learning sessions with matched partners
-- **Session Tracking** — Monitor upcoming, completed, and cancelled sessions
-- **Calendar View** — Visual overview of all skill exchange sessions
 
-### ⭐ Reviews & Ratings
-- **Two-Way Reviews** — Both parties rate each other after sessions
-- **Review Stats** — Average rating, reviews received/given, 5-star count
-- **Reputation System** — Build credibility through consistent quality exchanges
+📅 Session Scheduling
 
----
+Book & manage learning sessions
+Upcoming / Completed / Cancelled tracker
+Calendar view
 
-## 🚀 Getting Started
 
-### Prerequisites
+⭐ Review System
 
-- PHP 8.2+ & Composer
-- Node.js 18+ & NPM
-- MySQL Server
+After-session 5-star reviews
+Reputation metrics
+Rating breakdown & history
 
-### 1. Clone the repo
 
-```bash
-git clone https://github.com/Ariqdoangg/SkillSwap.git
-cd SkillSwap
-```
+🏗️ Tech Stack Overview
 
-### 2. Install dependencies
 
-```bash
-composer install
-npm install
-```
 
-### 3. Environment setup
 
-```bash
-cp .env.example .env
-php artisan key:generate
-```
 
-Configure `.env` with your MySQL credentials:
 
-```env
-DB_DATABASE=skillswap
-DB_USERNAME=root
-DB_PASSWORD=
-```
 
-### 4. Database setup
 
-```bash
-php artisan migrate --seed
-```
 
-### 5. Run the app
 
-Open **2 terminals**:
 
-**Terminal 1 — Backend:**
-```bash
-php artisan serve
-```
 
-**Terminal 2 — Frontend:**
-```bash
-npm run dev
-```
 
-Open `http://localhost:8000` — Login: `test@example.com` / `password`
 
----
 
-## 📁 Project Structure
 
-```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LayerTechnologyPurposeFrontendReact + Inertia.jsSPA experience without separate APIBackendLaravel 12Logic, routes, auth, modelsStylingTailwind + LucideClean, modern UIRealtimeLaravel Echo + PusherChat & notificationsDatabaseMySQLCore relational dataAuthLaravel Breeze + SanctumSecure login & token support
+
+🔧 Architecture
+┌──────────────────────────────────────────────┐
+│                Laravel 12                    │
+│          (Full Monolithic Backend)            │
+│                                              │
+│   React (Inertia)  ←→  Controllers  ←→ MySQL  │
+│                                              │
+│     Tailwind · Lucide · Echo · Pusher         │
+└──────────────────────────────────────────────┘
+
+
+⚡ Getting Started
+1️⃣ Clone
+Shellgit clone https://github.com/Ariqdoangg/SkillSwap.gitcd SkillSwapShow more lines
+2️⃣ Install
+Shellcomposer installnpm installShow more lines
+3️⃣ Environment
+Shellcp .env.example .envphp artisan key:generateShow more lines
+Configure MySQL:
+Plain Textenv isn’t fully supported. Syntax highlighting is based on Plain Text.DB_DATABASE=skillswapDB_USERNAME=rootDB_PASSWORD=Show more lines
+4️⃣ Database
+Shellphp artisan migrate --seedShow more lines
+5️⃣ Run App
+Backend
+Shellphp artisan serve``Show more lines
+Frontend
+Shellnpm run devShow more lines
+Login using:
+Email: test@example.com  
+Password: password
+
+
+🗂️ Project Structure
 SkillSwap/
 ├── app/
-│   ├── Http/Controllers/       # Dashboard, Skill, Match, Session, Review
-│   └── Models/                 # User, Skill, UserSkill, SkillMatch, Review
+│   ├── Http/Controllers/
+│   └── Models/
 ├── database/
-│   ├── migrations/             # Schema definitions
-│   └── seeders/                # SkillSeeder (50+ skills)
-├── resources/
-│   └── js/
-│       ├── Pages/              # Inertia React pages
-│       │   ├── Dashboard.jsx
-│       │   ├── Skills/
-│       │   ├── Matches/
-│       │   ├── Sessions/
-│       │   └── Reviews/
-│       ├── Components/         # Reusable UI components
-│       └── Layouts/            # App layout with glassmorphism navbar
-├── routes/
-│   └── web.php                 # All routes (Inertia)
-├── tailwind.config.js          # Design system (Inter, custom colors)
-└── vite.config.js
-```
+│   ├── migrations/
+│   └── seeders/           # 50+ predefined skills
+├── resources/js/
+│   ├── Pages/
+│   ├── Components/
+│   └── Layouts/
+├── routes/web.php
+└── tailwind.config.js
 
----
 
-## 👨‍💻 Author
+👨‍💻 Author
+Ariq Haikal
+Final-year Software Engineering Student @ UPSI
+https://linkedin.com/in/ariqhaikal • https://github.com/Ariqdoangg
 
-**Ariq Haikal** — Final-year Software Engineering Student @ UPSI
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/ariqhaikal)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Ariqdoangg)
-
----
-
-<div align="center">
-  <sub>Built with ❤️ to connect learners & teachers</sub>
-</div>
+❤️ Built to make learning collaborative, social, and rewarding.

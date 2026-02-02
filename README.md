@@ -29,7 +29,7 @@ Smart matching algorithm connects complementary skill sets automatically.
     <td align="center" colspan="2"><h3>📊 Dashboard</h3></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="screenshots/dashboard.png" width="700" /></td>
+    <td colspan="2"><img src="screenshots/dashboard.jpeg" width="700" /></td>
   </tr>
 </table>
 
@@ -39,8 +39,8 @@ Smart matching algorithm connects complementary skill sets automatically.
     <td align="center"><b>🤝 Matches</b></td>
   </tr>
   <tr>
-    <td><img src="screenshots/my_skills.png" width="400" /></td>
-    <td><img src="screenshots/matches.png" width="400" /></td>
+    <td><img src="screenshots/my_skills.jpeg" width="400" /></td>
+    <td><img src="screenshots/matches.jpeg" width="400" /></td>
   </tr>
 </table>
 
@@ -49,7 +49,7 @@ Smart matching algorithm connects complementary skill sets automatically.
     <td align="center"><h3>⭐ Reviews</h3></td>
   </tr>
   <tr>
-    <td><img src="screenshots/reviews.png" width="700" /></td>
+    <td><img src="screenshots/reviews.jpeg" width="700" /></td>
   </tr>
 </table>
 </div>
